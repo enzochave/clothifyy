@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --roxo-primario: #6c5ce7;
+    --roxo-escuro: #4834d4;
+    --lilas-suave: #efecff;
+    --bg-gradiente: linear-gradient(135deg, #f5f7fa 0%, #e4e7eb 100%);
+    --texto: #2d3436;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg-gradiente);
+    color: var(--texto);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* Header elegante */
+header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(to right, var(--roxo-escuro), var(--roxo-primario));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.btn-voltar {
+    color: var(--roxo-primario);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-voltar:hover { opacity: 0.7; }
+
+/* Menu Dropdown Moderno */
+/* --- AJUSTE DO MENU DROPDOWN (FLUIDO) --- */
+.dropdown {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 60px;
+    padding-bottom: 10px; /* Cria uma ponte invisível para o mouse não "cair" */
+}
+
+.dropbtn {
+    background: var(--purple-main);
+    color: blue;
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(140, 82, 255, 0.4);
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 101;
+}
+
+.dropdown-content {
+    display: block; /* Mudamos de none para block */
+    position: absolute;
+    top: 100%;
+    background: rgba(25, 20, 50, 0.95); /* Um pouco mais sólido para leitura */
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(140, 82, 255, 0.3);
+    min-width: 220px;
+    border-radius: 20px;
+    overflow: hidden;
+    z-index: 100;
+    
+    /* TRUQUE PARA NÃO FECHAR RÁPIDO: */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    left: 50%;
+}
+
+/* Quando o mouse está na área do dropdown, ele mantém aberto */
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(5px);
+}
+
+.dropdown-content a {
+    color: white;
+    padding: 15px 25px;
+    text-decoration: none;
+    display: block;
+    font-weight: 500;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.dropdown-content a:hover {
+    background: var(--purple-main);
+    color: red;
+}
+
+/* Grid de Produtos (Mais que 3 colunas em telas grandes) */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Card Estilo Boutique */
+.card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 30px;
+    border-radius: 24px;
+    text-align: center;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: white;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+}
+
+.badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: var(--roxo-escuro);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(72, 52, 212, 0.3);
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    color: var(--roxo-escuro);
+}
+
+.card p {
+    color: #636e72;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.preco {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--texto);
+    display: block;
+    margin-bottom: 20px;
+}
+
+.card button {
+    background: var(--roxo-primario);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    width: 100%;
+    border-radius: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card button:hover {
+    background: var(--roxo-escuro);
+    letter-spacing: 2px;
+}
+
+/* Animações */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
